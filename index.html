@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>WaterRoute – Waterlogging Alert Map</title>
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Leaflet CSS -->
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet/dist/leaflet.css"
+    />
+</head>
+<body>
+    <header>
+        <h1>WaterRoute – Waterlogging Alert Map</h1>
+    </header>
+    <main>
+        <section id="search-location">
+            <label for="location-search">Search for waterlogging at a location:</label>
+            <input type="text" id="location-search" placeholder="Enter area or address" />
+            <button id="search-btn">Search</button>
+        </section>
+
+        <section id="map-section">
+            <div id="map" style="height: 400px; width: 100%;"></div>
+        </section>
+
+        <section id="report-section">
+            <h2>Report Waterlogging</h2>
+            <form id="report-form">
+                <label for="severity">Severity:</label>
+                <select id="severity" name="severity">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                    <option value="Critical">Critical</option>
+                </select>
+
+                <label for="description">Description:</label>
+                <input type="text" id="description" name="description" placeholder="Enter details..." />
+
+                <label for="manual-location">Location/Address (optional):</label>
+                <input type="text" id="manual-location" name="manual-location" placeholder="e.g., Connaught Place, New Delhi" />
+
+                <button type="submit">Report</button>
+            </form>
+        </section>
+
+        <section id="recent-reports">
+            <h2>Recent Reports</h2>
+            <div id="reports-list"></div>
+        </section>
+    </main>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
